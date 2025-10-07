@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopCart Pro - E-commerce Shopping Cart - Made by Hitansh Parikh - 23CS054</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-shopping-cart me-2"></i>
+                ShopCart Pro
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" onclick="showSection('home')">
+                            <i class="fas fa-home me-1"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products" onclick="showSection('products')">
+                            <i class="fas fa-box me-1"></i>
+                            Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories" onclick="showSection('categories')">
+                            <i class="fas fa-tags me-1"></i>
+                            Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#orders" onclick="showSection('orders')">
+                            <i class="fas fa-receipt me-1"></i>
+                            Orders
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <!-- Search -->
+                    <div class="search-container me-3">
+                        <input type="text" class="form-control search-input" id="globalSearch" placeholder="Search products...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    
+                    <!-- Wishlist -->
+                    <button class="btn btn-outline-light btn-sm me-2 position-relative" onclick="toggleWishlist()">
+                        <i class="fas fa-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="wishlistCount">
+                            0
+                        </span>
+                    </button>
+                    
+                    <!-- Shopping Cart -->
+                    <button class="btn btn-warning btn-sm position-relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart me-1"></i>
+                        Cart
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-9 main-content">
+                <!-- Home Section -->
+                <div id="homeSection" class="section active">
+                    <!-- Hero Section -->
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1 class="display-4 fw-bold text-gradient">
+                                Welcome to ShopCart Pro
+                            </h1>
+                            <p class="lead">
+                                Your ultimate e-commerce shopping experience with advanced cart management
+                            </p>
+                            <div class="attribution-badge">
+                                Made by Hitansh Parikh - 23CS054
+                            </div>
+                            <div class="hero-actions mt-4">
+                                <button class="btn btn-primary btn-lg me-3" onclick="showSection('products')">
+                                    <i class="fas fa-shopping-bag me-2"></i>
+                                    Start Shopping
+                                </button>
+                                <button class="btn btn-outline-primary btn-lg" onclick="showFeaturedProducts()">
+                                    <i class="fas fa-star me-2"></i>
+                                    Featured Products
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://via.placeholder.com/500x300/0d6efd/ffffff?text=ShopCart+Pro" alt="ShopCart Pro" class="img-fluid">
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Section -->
+                    <div class="stats-section">
+                        <div class="row">
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-primary">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="totalProducts">150+</h3>
+                                        <p>Products</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-success">
+                                        <i class="fas fa-tags"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="totalCategories">12</h3>
+                                        <p>Categories</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-warning">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="totalCustomers">5K+</h3>
+                                        <p>Happy Customers</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-info">
+                                        <i class="fas fa-shipping-fast"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="totalOrders">10K+</h3>
+                                        <p>Orders Delivered</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Featured Products -->
+                    <div class="featured-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-star me-2"></i>
+                            Featured Products
+                        </h2>
+                        <div class="products-grid" id="featuredProducts">
+                            <!-- Featured products will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Categories Preview -->
+                    <div class="categories-preview">
+                        <h2 class="section-title">
+                            <i class="fas fa-th-large me-2"></i>
+                            Shop by Category
+                        </h2>
+                        <div class="categories-grid" id="categoriesPreview">
+                            <!-- Categories will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Section -->
+                <div id="productsSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-box me-2"></i>All Products</h2>
+                        <p class="text-muted">Discover our amazing collection of products</p>
+                    </div>
+                    
+                    <!-- Product Filters -->
+                    <div class="filters-section">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="filter-tabs">
+                                    <button class="filter-tab active" data-category="all" onclick="filterProducts('all')">
+                                        All Products
+                                    </button>
+                                    <button class="filter-tab" data-category="electronics" onclick="filterProducts('electronics')">
+                                        Electronics
+                                    </button>
+                                    <button class="filter-tab" data-category="clothing" onclick="filterProducts('clothing')">
+                                        Clothing
+                                    </button>
+                                    <button class="filter-tab" data-category="books" onclick="filterProducts('books')">
+                                        Books
+                                    </button>
+                                    <button class="filter-tab" data-category="home" onclick="filterProducts('home')">
+                                        Home & Garden
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="sort-dropdown">
+                                    <select class="form-select" id="sortProducts" onchange="sortProducts()">
+                                        <option value="name">Sort by Name</option>
+                                        <option value="price-low">Price: Low to High</option>
+                                        <option value="price-high">Price: High to Low</option>
+                                        <option value="rating">Highest Rated</option>
+                                        <option value="newest">Newest First</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be populated by JavaScript -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary" id="loadMoreBtn" onclick="loadMoreProducts()">
+                            <i class="fas fa-plus me-2"></i>
+                            Load More Products
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Categories Section -->
+                <div id="categoriesSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tags me-2"></i>Product Categories</h2>
+                        <p class="text-muted">Browse products by category</p>
+                    </div>
+                    
+                    <div class="categories-detailed-grid" id="categoriesGrid">
+                        <!-- Categories will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Orders Section -->
+                <div id="ordersSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-receipt me-2"></i>Order History</h2>
+                        <p class="text-muted">Track your orders and purchase history</p>
+                    </div>
+                    
+                    <div class="orders-container" id="ordersContainer">
+                        <!-- Orders will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-3 sidebar">
+                <!-- Shopping Cart Widget -->
+                <div class="cart-widget" id="cartWidget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-shopping-cart me-2"></i>Shopping Cart</h5>
+                        <span class="cart-total" id="cartTotal">$0.00</span>
+                    </div>
+                    
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-cart fa-3x text-muted"></i>
+                            <p>Your cart is empty</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-actions">
+                        <button class="btn btn-primary w-100 mb-2" onclick="proceedToCheckout()" disabled id="checkoutBtn">
+                            <i class="fas fa-credit-card me-2"></i>
+                            Proceed to Checkout
+                        </button>
+                        <button class="btn btn-outline-secondary w-100" onclick="clearCart()">
+                            <i class="fas fa-trash me-2"></i>
+                            Clear Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Wishlist Widget -->
+                <div class="wishlist-widget" id="wishlistWidget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-heart me-2"></i>Wishlist</h5>
+                        <span class="wishlist-count" id="wishlistCountText">0 items</span>
+                    </div>
+                    
+                    <div class="wishlist-items" id="wishlistItems">
+                        <div class="empty-wishlist">
+                            <i class="fas fa-heart fa-3x text-muted"></i>
+                            <p>Your wishlist is empty</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recently Viewed -->
+                <div class="recent-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-history me-2"></i>Recently Viewed</h5>
+                    </div>
+                    
+                    <div class="recent-items" id="recentItems">
+                        <!-- Recently viewed items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="productModalBody">
+                    <!-- Product details will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-credit-card me-2"></i>
+                        Secure Checkout
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <form id="checkoutForm">
+                                <div class="checkout-section">
+                                    <h6><i class="fas fa-user me-2"></i>Personal Information</h6>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="firstName" class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="firstName" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="lastName" class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="lastName" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="checkout-section">
+                                    <h6><i class="fas fa-map-marker-alt me-2"></i>Shipping Address</h6>
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Street Address</label>
+                                        <input type="text" class="form-control" id="address" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="city" class="form-label">City</label>
+                                                <input type="text" class="form-control" id="city" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label for="state" class="form-label">State</label>
+                                                <input type="text" class="form-control" id="state" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="mb-3">
+                                                <label for="zipCode" class="form-label">ZIP Code</label>
+                                                <input type="text" class="form-control" id="zipCode" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="checkout-section">
+                                    <h6><i class="fas fa-credit-card me-2"></i>Payment Information</h6>
+                                    <div class="mb-3">
+                                        <label for="cardNumber" class="form-label">Card Number</label>
+                                        <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="expiryDate" class="form-label">Expiry Date</label>
+                                                <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="cvv" class="form-label">CVV</label>
+                                                <input type="text" class="form-control" id="cvv" placeholder="123" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="cardName" class="form-label">Name on Card</label>
+                                        <input type="text" class="form-control" id="cardName" required>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="order-summary">
+                                <h6><i class="fas fa-receipt me-2"></i>Order Summary</h6>
+                                <div class="summary-items" id="checkoutItems">
+                                    <!-- Checkout items will be populated by JavaScript -->
+                                </div>
+                                <div class="summary-totals">
+                                    <div class="summary-row">
+                                        <span>Subtotal:</span>
+                                        <span id="checkoutSubtotal">$0.00</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span>Shipping:</span>
+                                        <span id="checkoutShipping">$9.99</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span>Tax:</span>
+                                        <span id="checkoutTax">$0.00</span>
+                                    </div>
+                                    <div class="summary-row total">
+                                        <span><strong>Total:</strong></span>
+                                        <span><strong id="checkoutTotal">$0.00</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" onclick="processPayment()">
+                        <i class="fas fa-lock me-2"></i>
+                        Place Order Securely
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
